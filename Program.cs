@@ -119,7 +119,8 @@ app.MapDelete("/saved-cities/{id}", (int id, CityDatabase db, HttpRequest http) 
     return deleted ? Results.Ok() : Results.NotFound(new { error = "City not found" });
 });
 
-app.Run();
+var port = Environment.GetEnvironmentVariable("PORT") ?? "5199";
+app.Run($"http://0.0.0.0:{port}");
 
 record GeoResult(GeoItem[]? results);
 record GeoItem(string name, double latitude, double longitude);
