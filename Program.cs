@@ -19,7 +19,7 @@ builder.Services.AddSingleton(new CityDatabase("weather.db"));
 var app = builder.Build();
 app.UseCors();
 
-// Simple shared secret (change this to whatever you want)
+// Simple shared secret
 const string API_KEY = "jake-secret-123";
 
 var cities = new Dictionary<string, (double lat, double lon)>(StringComparer.OrdinalIgnoreCase)
@@ -39,6 +39,13 @@ bool IsAuthorized(HttpRequest request)
 
     return key == API_KEY;
 }
+
+// Root health check
+app.MapGet("/", () => Results.Ok(new
+{
+    status = "API is running",
+    endpoints = new[] { "/weather/{city}", "/saved-cities" }
+}));
 
 // Weather endpoint (public)
 app.MapGet("/weather/{city}", async (string city, IHttpClientFactory httpClientFactory) =>
